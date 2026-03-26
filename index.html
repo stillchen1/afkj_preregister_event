@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AFK Journey - New Season Pre-registration</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background layer -->
+    <div class="bg-layer main-bg"></div>
+
+    <!-- Main Container -->
+    <div id="app" class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">AFK Journey</div>
+            <div class="user-status hidden" id="user-status">User123</div>
+        </header>
+
+        <!-- View 1: Landing -->
+        <section id="view-landing" class="view active">
+            <div class="hero">
+                <div class="tagline">The New Era Begins</div>
+                <h1 class="season-title">Echoes of Esperia</h1>
+                <p class="season-desc">Pre-register now to secure milestone rewards and exclusive private channel bonuses upon launch!</p>
+            </div>
+            <div class="rewards-preview panel">
+                <h3>Milestone Rewards</h3>
+                <div class="reward-items">
+                    <div class="reward-item">
+                        <div class="r-icon diamond"></div>
+                        <span>3,000</span>
+                    </div>
+                    <div class="reward-item">
+                        <div class="r-icon ticket"></div>
+                        <span>10</span>
+                    </div>
+                    <div class="reward-item">
+                        <div class="r-icon skin"></div>
+                        <span>Epic Skin</span>
+                    </div>
+                </div>
+            </div>
+            <div class="action-dock">
+                <button id="btn-start-prereg" class="btn-primary glow">Pre-Register Now</button>
+            </div>
+        </section>
+
+        <!-- View 2: Success (Pre-registered, waiting) -->
+        <section id="view-success" class="view hidden">
+            <div class="hero">
+                <div class="status-icon success-anim">✔</div>
+                <h1 class="season-title">Pre-registration Successful!</h1>
+                <p class="season-desc">You are subscribed via <strong id="lbl-channel-name" class="highlight-gold">Channel</strong>. We will notify you when the season begins.</p>
+            </div>
+            <div class="panel locked-rewards">
+                <h3>Rewards Locked 🔒</h3>
+                <p class="hint-text">Come back on launch day to claim these directly to your inbox.</p>
+                <div class="reward-items dim">
+                    <div class="reward-item"><div class="r-icon diamond"></div></div>
+                    <div class="reward-item"><div class="r-icon ticket"></div></div>
+                    <div class="reward-item"><div class="r-icon skin"></div></div>
+                </div>
+            </div>
+            <div class="action-dock">
+                <button class="btn-secondary disabled">Claim (Season Not Started)</button>
+            </div>
+        </section>
+
+        <!-- View 3: Rewards (Season started) -->
+        <section id="view-rewards" class="view hidden">
+            <div class="hero">
+                <h1 class="season-title">The Season Has Begun!</h1>
+                <p class="season-desc">Welcome back to Esperia. Claim your pre-registration rewards below.</p>
+            </div>
+            <div class="panel claim-rewards">
+                <h3>Main Pre-registration Bundle</h3>
+                <div class="reward-items highlight-box">
+                    <div class="reward-item"><div class="r-icon diamond"></div><span>3,000</span></div>
+                    <div class="reward-item"><div class="r-icon ticket"></div><span>10</span></div>
+                    <div class="reward-item"><div class="r-icon skin"></div><span>Epic Skin</span></div>
+                </div>
+            </div>
+            <div class="action-dock">
+                <button id="btn-claim-main" class="btn-primary glow">Claim Main Rewards</button>
+            </div>
+        </section>
+
+        <!-- View 4: Tasks (Post-claim) -->
+        <section id="view-tasks" class="view hidden">
+            <div class="hero small">
+                <h1 class="season-title">Exclusive Tasks</h1>
+                <p class="season-desc">Complete tasks via your private channel to earn additional perks.</p>
+            </div>
+            
+            <div class="task-list">
+                <div class="task-card" id="task-1-card">
+                    <div class="task-info">
+                        <h4>Daily Channel Check-in</h4>
+                        <p>Interact with our bot.</p>
+                        <div class="task-reward">✨ 300 Diamonds</div>
+                    </div>
+                    <div class="task-action">
+                        <button id="btn-task1" class="btn-task">Go</button>
+                    </div>
+                </div>
+                
+                <div class="task-card" id="task-2-card">
+                    <div class="task-info">
+                        <h4>Invite a Friend</h4>
+                        <p>Generate invite link.</p>
+                        <div class="task-reward">✨ 2 Tickets</div>
+                    </div>
+                    <div class="task-action">
+                        <button id="btn-task2" class="btn-task">Go</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modals Overlay -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <!-- Login Modal -->
+        <div id="modal-login" class="modal hidden">
+            <button class="btn-close" id="btn-close-login">×</button>
+            <h2>Account Login</h2>
+            <p>Please log in to your AFK Journey account.</p>
+            <div class="input-group"><input type="email" placeholder="Email Address"></div>
+            <div class="input-group"><input type="password" placeholder="Password"></div>
+            <button id="btn-login-submit" class="btn-primary">Log In</button>
+            <div class="divider"><span>OR</span></div>
+            <div class="social-logins">
+                <button class="btn-social">G</button>
+                <button class="btn-social">F</button>
+                <button class="btn-social">A</button>
+            </div>
+        </div>
+
+        <!-- Channel Select Modal -->
+        <div id="modal-channel" class="modal hidden">
+            <button class="btn-close" id="btn-close-channel">×</button>
+            <h2>Select Notification Channel</h2>
+            <p>Choose where to receive your season start notification to complete pre-registration.</p>
+            <div class="channel-options">
+                <button class="btn-channel" data-channel="WhatsApp">
+                    <span class="ch-icon wa"></span> WhatsApp
+                </button>
+                <button class="btn-channel" data-channel="Messenger">
+                    <span class="ch-icon ms"></span> Messenger
+                </button>
+                <button class="btn-channel" data-channel="LINE">
+                    <span class="ch-icon ln"></span> LINE
+                </button>
+            </div>
+            <button id="btn-confirm-channel" class="btn-primary" disabled>Confirm & Subscribe</button>
+        </div>
+    </div>
+    
+    <!-- Toast Notification (Simulated push msg) -->
+    <div id="toast-notification" class="toast hidden">
+        <div class="toast-content">
+            <div class="toast-icon">💬</div>
+            <div class="toast-text">
+                <h4>Season Started!</h4>
+                <p>Click here to claim your rewards & enter the game.</p>
+            </div>
+            <button id="btn-toast-link" class="btn-toast">Open Link</button>
+        </div>
+    </div>
+
+    <!-- GM Overlay -->
+    <div id="gm-overlay" class="gm-overlay minimized">
+        <div class="gm-header" id="gm-toggle">⚙️ GM Panel / State Status (Click to expand)</div>
+        <div class="gm-body">
+            <div class="gm-row"><label><input type="checkbox" id="gm-isLoggedIn"> isLoggedin</label></div>
+            <div class="gm-row">
+                <label>Channel (Prereg State):</label>
+                <select id="gm-channel">
+                    <option value="null">None (Not Registered)</option>
+                    <option value="WhatsApp">WhatsApp</option>
+                    <option value="Messenger">Messenger</option>
+                    <option value="LINE">LINE</option>
+                </select>
+            </div>
+            <div class="gm-row"><label><input type="checkbox" id="gm-isSeasonStarted"> isSeasonStarted</label></div>
+            <div class="gm-row"><label><input type="checkbox" id="gm-mainRewardClaimed"> mainRewardClaimed</label></div>
+            <div class="gm-row">
+                <label>Task 1:</label>
+                <select id="gm-task1">
+                    <option value="incomplete">Incomplete</option>
+                    <option value="completable">Completable</option>
+                    <option value="claimed">Claimed</option>
+                </select>
+            </div>
+            <div class="gm-row">
+                <label>Task 2:</label>
+                <select id="gm-task2">
+                    <option value="incomplete">Incomplete</option>
+                    <option value="completable">Completable</option>
+                    <option value="claimed">Claimed</option>
+                </select>
+            </div>
+            <button id="gm-reset" class="btn-small btn-gm-action">Reset Prototype</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
