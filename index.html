@@ -127,13 +127,13 @@
                 <div class="reward-preview-grid" style="margin:20px 0;">
                     <div class="reward-item">
                         <div class="r-icon invite" style="display:flex; justify-content:center; align-items:center;">
-                            <img src="assets/invite.png" style="width: 85%; height: 85%; object-fit: contain;">
+                            <img src="assets/invite.png" style="width: 85%; height: 85%; object-fit: contain; mix-blend-mode: multiply;">
                         </div>
                         <span>招募邀请函*10</span>
                     </div>
                     <div class="reward-item">
                         <div class="r-icon diamond" style="display:flex; justify-content:center; align-items:center;">
-                            <img src="assets/diamond_new.png" style="width: 90%; height: 90%; object-fit: contain;">
+                            <img src="assets/diamond_new.png" style="width: 90%; height: 90%; object-fit: contain; mix-blend-mode: multiply;">
                         </div>
                         <span>钻石*3000</span>
                     </div>
@@ -337,25 +337,25 @@
 
     <!-- GM Overlay -->
     <div id="gm-overlay" class="gm-overlay minimized">
-        <div class="gm-header" id="gm-toggle">⚙️ GM Panel / State Status (Click to expand)</div>
+        <div class="gm-header" id="gm-toggle">⚙️ GM控制台 / 状态模拟面板 (点击展开)</div>
         <div class="gm-body">
-            <div class="gm-row"><label><input type="checkbox" id="gm-isLoggedIn"> isLoggedin</label></div>
+            <div class="gm-row"><label><input type="checkbox" id="gm-isLoggedIn"> 已登录 (isLoggedIn)</label></div>
             <div class="gm-row">
-                <label>Channel (Prereg State):</label>
+                <label>当前订阅渠道 (预约状态):</label>
                 <select id="gm-channel">
-                    <option value="null">None (Not Registered)</option>
+                    <option value="null">无 (未预约)</option>
                     <option value="WhatsApp">WhatsApp</option>
                     <option value="Messenger">Messenger</option>
                     <option value="LINE">LINE</option>
                 </select>
             </div>
-            <div class="gm-row"><label><input type="checkbox" id="gm-isSeasonStarted"> isSeasonStarted</label></div>
-            <div class="gm-row"><label><input type="checkbox" id="gm-mainRewardClaimed"> mainRewardClaimed</label></div>
+            <div class="gm-row"><label><input type="checkbox" id="gm-isSeasonStarted"> 赛季已开启 (isSeasonStarted)</label></div>
+            <div class="gm-row"><label><input type="checkbox" id="gm-mainRewardClaimed"> 主奖励已领取 (mainRewardClaimed)</label></div>
             <div class="gm-row" style="flex-direction:column; align-items:flex-start;">
-                <label>Login Days (0-7): <span id="lbl-gm-login-days">2</span></label>
+                <label>累计登录天数 (0-7): <span id="lbl-gm-login-days">2</span></label>
                 <input type="range" id="gm-loginDays" min="0" max="7" value="2" style="width:100%; margin-top:5px;">
             </div>
-            <button id="gm-reset" class="btn-small btn-gm-action">Reset Prototype</button>
+            <button id="gm-reset" class="btn-small btn-gm-action">重置原型所有状态</button>
         </div>
     </div>
 

@@ -157,10 +157,10 @@ h1.season-title {
     padding-bottom: 5px; color: #fff; font-weight: bold; font-size: 0.8rem;
     position: relative; overflow: hidden;
 }
-.task-icon-box::before { content:none; }
-.diamond-box { background: linear-gradient(135deg, #7c5bd6, #463080); border: 2px solid #a48df0; }
-.ticket-box { background: linear-gradient(135deg, #e3b058, #b07e2c); border: 2px solid #fce8bd; }
-.task-icon-box .val { position: relative; z-index: 2; text-shadow: 0 1px 2px rgba(0,0,0,0.8); }
+.diamond-box { background: linear-gradient(135deg, #f2edfa, #e0d0f5); border: 2px solid #a48df0; box-shadow: inset 0 0 10px rgba(124, 91, 214, 0.2); }
+.ticket-box { background: linear-gradient(135deg, #fff9ee, #fbe6cb); border: 2px solid #fce8bd; box-shadow: inset 0 0 10px rgba(227, 176, 88, 0.2); }
+.task-icon-box img { position: relative; z-index: 1; }
+.task-icon-box .val { position: relative; z-index: 2; text-shadow: 0 1px 3px rgba(0,0,0,0.9); }
 
 .task-mid { flex: 1; padding: 0 15px; }
 .t-title { font-weight: bold; font-size: 0.95rem; margin-bottom: 8px; color: #444; }

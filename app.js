@@ -144,6 +144,7 @@ function render() {
     if (t1c) t1c.innerText = `${d1}/3`;
     if (t1f) t1f.style.width = `${(d1/3)*100}%`;
     if (t2c) t2c.innerText = `${d2}/7`;
+    if (t2f) t2f.style.width = `${(d2/7)*100}%`;
     // 5. Single Button Logic (Landing Page)
     const btnMain = App.buttons.startPrereg;
     btnMain.className = 'btn-primary'; // reset
