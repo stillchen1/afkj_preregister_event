@@ -1,13 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>AFK Journey - New Season Pre-registration</title>
     <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
     <!-- Background layer -->
     <div class="bg-layer main-bg"></div>
@@ -18,14 +21,55 @@
         <header class="app-header">
             <div class="logo">
                 <a href="index.html" style="text-decoration: none; display: block;">
-                    <img src="https://lilithimage.lilithcdn.com/wbpages/afkjourney/GW-i2601006/images/global/en/m/logo.webp" alt="AFK Journey" style="height: 36px; width: auto; display: block; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));">
+                    <img src="https://lilithimage.lilithcdn.com/wbpages/afkjourney/GW-i2601006/images/global/en/m/logo.webp"
+                        alt="AFK Journey"
+                        style="height: 36px; width: auto; display: block; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));">
                 </a>
             </div>
-            <div class="header-actions" style="display:flex; gap:10px; align-items:center;">
+            <div class="header-actions" style="display:flex; gap:12px; align-items:center;">
+                <!-- Language Selector -->
+                <div class="lang-selector">
+                    <button class="lang-btn" id="btn-lang-toggle">
+                        <svg viewBox="0 0 24 24" class="lang-icon" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.09 13.36 4 12.69 4 12s.09-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.34.16-2h4.68c.09.66.16 1.32.16 2s-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.17.64.26 1.31.26 2s-.09 1.36-.26 2h-3.38z"></path></svg>
+                        <span class="lang-text">简体中文</span>
+                        <svg viewBox="0 0 24 24" class="lang-arrow" fill="currentColor"><path d="M7 10l5 5 5-5z"></path></svg>
+                    </button>
+                    <div class="lang-dropdown" id="lang-dropdown">
+                        <ul>
+                            <li class="active">简体中文</li>
+                            <li>English</li>
+                            <li>العربية</li>
+                            <li>Deutsch</li>
+                            <li>Español</li>
+                            <li>Français</li>
+                            <li>हिन्दी</li>
+                            <li>Bahasa Indonesia</li>
+                            <li>Italiano</li>
+                            <li>日本語</li>
+                            <li>한국어</li>
+                            <li>Bahasa Melayu</li>
+                            <li>Polski</li>
+                            <li>Português</li>
+                            <li>Русский</li>
+                            <li>ภาษาไทย</li>
+                            <li>Türkçe</li>
+                            <li>Tiếng Việt</li>
+                            <li>Pilipino</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Account / Login -->
                 <button id="btn-header-login" class="header-btn">Login</button>
                 <div class="user-status hidden header-btn" id="user-status">测试用户</div>
             </div>
         </header>
+
+        <!-- Rules Floating Button (Mobile Content Area) -->
+        <div id="btn-open-rules" class="floating-btn"
+            style="position: absolute; right: 0; top: 120px; background: rgba(255, 255, 255, 0.9); color: #333; padding: 10px 5px 10px 8px; border-radius: 12px 0 0 12px; cursor: pointer; display: flex; flex-direction: column; align-items: center; box-shadow: -2px 2px 10px rgba(0,0,0,0.2); z-index: 50; border: 1px solid rgba(255,255,255,0.3); border-right: none; transition: all 0.2s; writing-mode: vertical-rl; letter-spacing: 1px; font-weight: bold; font-size: 0.75rem; backdrop-filter: blur(4px);">
+            活动规则
+        </div>
 
         <!-- View 1: Landing -->
         <section id="view-landing" class="view active">
@@ -38,31 +82,43 @@
                 <div class="panel-ribbon">
                     <span class="ribbon-icon">🧙</span> 【新赛季内容汇总】
                 </div>
-                <div class="banner-carousel" id="season-carousel" style="margin-bottom: 20px; position: relative; overflow: hidden; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); border: 2px solid #555291;">
-                    <div class="carousel-container" style="position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden;">
-                        <div class="carousel-track" style="display: flex; transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); width: 200%; height: 100%;">
+                <div class="banner-carousel" id="season-carousel"
+                    style="margin-bottom: 20px; position: relative; overflow: hidden; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); border: 2px solid #555291;">
+                    <div class="carousel-container"
+                        style="position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden;">
+                        <div class="carousel-track"
+                            style="display: flex; transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); width: 200%; height: 100%;">
                             <!-- Slide 1: Previous Calendar -->
                             <div class="carousel-slide" style="width: 50%; flex-shrink: 0; position: relative;">
-                                <a href="assets/preview_calendar.jpg" target="_blank" style="display: block; width: 100%; height: 100%;">
-                                    <img src="assets/preview_calendar.jpg" alt="1.6.3版本概览" style="width: 100%; height: 100%; object-fit: cover; object-position: top; display: block;">
+                                <a href="assets/preview_calendar.jpg" target="_blank"
+                                    style="display: block; width: 100%; height: 100%;">
+                                    <img src="assets/preview_calendar.jpg" alt="1.6.3版本概览"
+                                        style="width: 100%; height: 100%; object-fit: cover; object-position: top; display: block;">
                                 </a>
                             </div>
                             <!-- Slide 2: Frieren Collab -->
                             <div class="carousel-slide" style="width: 50%; flex-shrink: 0; position: relative;">
-                                <a href="https://www.youtube.com/watch?v=Wmpshmcxtws" target="_blank" style="display: block; width: 100%; height: 100%;">
-                                    <img src="assets/frieren_collab.jpg" alt="葬送的芙莉莲联动" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                                <a href="https://www.youtube.com/watch?v=Wmpshmcxtws" target="_blank"
+                                    style="display: block; width: 100%; height: 100%;">
+                                    <img src="assets/frieren_collab.jpg" alt="葬送的芙莉莲联动"
+                                        style="width: 100%; height: 100%; object-fit: cover; display: block;">
                                 </a>
                             </div>
                         </div>
-                        
+
                         <!-- Navigation Buttons -->
-                        <button class="carousel-nav prev" id="carousel-prev" style="position: absolute; top: 50%; left: 10px; transform: translateY(-50%); background: rgba(0,0,0,0.5); border: none; color: white; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; z-index: 10; opacity: 0.7; transition: opacity 0.3s;">❮</button>
-                        <button class="carousel-nav next" id="carousel-next" style="position: absolute; top: 50%; right: 10px; transform: translateY(-50%); background: rgba(0,0,0,0.5); border: none; color: white; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; z-index: 10; opacity: 0.7; transition: opacity 0.3s;">❯</button>
-                        
+                        <button class="carousel-nav prev" id="carousel-prev"
+                            style="position: absolute; top: 50%; left: 10px; transform: translateY(-50%); background: rgba(0,0,0,0.5); border: none; color: white; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; z-index: 10; opacity: 0.7; transition: opacity 0.3s;">❮</button>
+                        <button class="carousel-nav next" id="carousel-next"
+                            style="position: absolute; top: 50%; right: 10px; transform: translateY(-50%); background: rgba(0,0,0,0.5); border: none; color: white; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; z-index: 10; opacity: 0.7; transition: opacity 0.3s;">❯</button>
+
                         <!-- Indicators -->
-                        <div class="carousel-indicators" style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 10;">
-                            <span class="dot active" data-index="0" style="width: 8px; height: 8px; border-radius: 50%; background: white; cursor: pointer; transition: all 0.3s; box-shadow: 0 0 5px rgba(0,0,0,0.5);"></span>
-                            <span class="dot" data-index="1" style="width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.4); cursor: pointer; transition: all 0.3s; box-shadow: 0 0 5px rgba(0,0,0,0.5);"></span>
+                        <div class="carousel-indicators"
+                            style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 10;">
+                            <span class="dot active" data-index="0"
+                                style="width: 8px; height: 8px; border-radius: 50%; background: white; cursor: pointer; transition: all 0.3s; box-shadow: 0 0 5px rgba(0,0,0,0.5);"></span>
+                            <span class="dot" data-index="1"
+                                style="width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.4); cursor: pointer; transition: all 0.3s; box-shadow: 0 0 5px rgba(0,0,0,0.5);"></span>
                         </div>
                     </div>
                 </div>
@@ -70,204 +126,304 @@
                     <button id="btn-start-prereg" class="btn-primary glow">立即预约</button>
                     <div class="reward-preview-grid">
                         <div class="reward-item">
-                            <div class="r-icon invite" style="display:flex; justify-content:center; align-items:center;">
-                                <img src="assets/invite.png" style="width: 85%; height: 85%; object-fit: contain; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1)); mix-blend-mode: multiply;">
+                            <div class="r-icon invite"
+                                style="display:flex; justify-content:center; align-items:center;">
+                                <img src="assets/invite.png"
+                                    style="width: 85%; height: 85%; object-fit: contain; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1)); mix-blend-mode: multiply;">
                             </div>
-                            <span style="max-width: 80px; text-align: center; line-height: 1.2;">全英雄招募邀请函*5</span>
+                            <span style="font-size: 0.75rem;">招募邀请函*10</span>
                         </div>
                         <div class="reward-item">
-                            <div class="r-icon diamond" style="display:flex; justify-content:center; align-items:center;">
-                                <img src="assets/diamond_new.png" style="width: 90%; height: 90%; object-fit: contain; mix-blend-mode: multiply;">
+                            <div class="r-icon diamond"
+                                style="display:flex; justify-content:center; align-items:center;">
+                                <img src="assets/diamond_new.png"
+                                    style="width: 90%; height: 90%; object-fit: contain; mix-blend-mode: multiply;">
                             </div>
-                            <span>钻石*500</span>
+                            <span>钻石*1000</span>
                         </div>
                         <div class="reward-item">
                             <div class="r-icon coin" style="display:flex; justify-content:center; align-items:center;">
-                                <img src="assets/coin_new.png" style="width: 90%; height: 90%; object-fit: contain; mix-blend-mode: multiply;">
+                                <img src="assets/coin_new.png"
+                                    style="width: 90%; height: 90%; object-fit: contain; mix-blend-mode: multiply;">
                             </div>
                             <span>金币*20000</span>
                         </div>
                     </div>
-                    <p id="lbl-prereg-note" style="margin-top: 15px; font-size: 0.8rem; color: #6a6a8c; line-height: 1.5; padding: 0 10px; font-weight: 500;">
+                    <p id="lbl-prereg-note"
+                        style="margin-top: 15px; font-size: 0.8rem; color: #6a6a8c; line-height: 1.5; padding: 0 10px; font-weight: 500;">
                         通过 WhatsApp、Messenger 或 LINE 完成预约，赛季开启后即可领取预约奖励，并解锁专属赛季任务提醒。
                     </p>
                 </div>
-            </div>
-        </section>
 
-        <!-- View 2: Success (Pre-registered, waiting) -->
-        <section id="view-success" class="view hidden">
-            <div class="hero">
-                <div class="star-decor">✦</div>
-                <h1 class="season-title">预约成功</h1>
-                <div class="tagline">等待赛季开启</div>
-            </div>
-            <div class="panel locked-rewards">
-                <div class="panel-ribbon">
-                    <span class="ribbon-icon">🔔</span> 【订阅状态】
-                </div>
-                <p class="hint-text" style="text-align:center; margin: 20px 0;">您已通过 <strong id="lbl-channel-name" class="highlight-gold">Channel</strong> 订阅成功！<br>赛季开启时将通过该渠道发送提醒。</p>
-                <div class="action-dock-inner" style="margin-top:20px;">
-                    <button class="btn-secondary disabled">奖励未解锁（敬请期待）</button>
-                </div>
-            </div>
-        </section>
+                <!-- Returnee Section (Conditional) -->
+                <div id="returnee-section" class="hidden" style="margin-top: 45px;">
+                    <div class="panel">
+                        <div class="panel-ribbon">
+                            <span class="ribbon-icon">🎁</span> 【回归打卡挑战】
+                        </div>
 
-        <!-- View 3: Rewards (Season started) -->
-        <section id="view-rewards" class="view hidden">
-            <div class="hero">
-                <div class="star-decor">✦</div>
-                <h1 class="season-title">赛季已开启</h1>
-                <div class="tagline">欢迎回城</div>
-            </div>
-            <div class="panel claim-rewards">
-                <div class="panel-ribbon">
-                    <span class="ribbon-icon">🎁</span> 【预约奖励】
-                </div>
-                <div class="reward-preview-grid" style="margin:20px 0;">
-                    <div class="reward-item">
-                        <div class="r-icon invite" style="display:flex; justify-content:center; align-items:center;">
-                            <img src="assets/invite.png" style="width: 85%; height: 85%; object-fit: contain; mix-blend-mode: multiply;">
-                        </div>
-                        <span>招募邀请函*10</span>
-                    </div>
-                    <div class="reward-item">
-                        <div class="r-icon diamond" style="display:flex; justify-content:center; align-items:center;">
-                            <img src="assets/diamond_new.png" style="width: 90%; height: 90%; object-fit: contain; mix-blend-mode: multiply;">
-                        </div>
-                        <span>钻石*3000</span>
-                    </div>
-                </div>
-                <div class="action-dock-inner">
-                    <button id="btn-claim-main" class="btn-primary glow">领取主奖励</button>
-                </div>
-            </div>
-        </section>
+                        <div class="task-list" style="margin-top: 20px;">
+                            <div class="task-card" id="task-1-card">
+                                <div class="task-icon-box diamond-box"
+                                    style="display:flex; justify-content:center; align-items:center; padding:0;">
+                                    <img src="assets/diamond_new.png"
+                                        style="width: 80%; height: 80%; object-fit: contain; margin-bottom:10px; mix-blend-mode: multiply;">
+                                    <span class="val" style="position:absolute; bottom:2px;">1000</span>
+                                </div>
+                                <div class="task-mid">
+                                    <div class="t-title">新赛季累计登录 <span class="highlight-red">3 天</span></div>
+                                    <div class="t-progress-bar">
+                                        <div class="fill" id="task1-fill" style="width: 0%;"></div>
+                                    </div>
+                                </div>
+                                <div class="task-right">
+                                    <button id="btn-task1" class="btn-task">【未达成】</button>
+                                    <div class="t-count" id="task1-count">0/3</div>
+                                </div>
+                            </div>
 
-        <!-- View 4: Tasks (Post-claim) -->
-        <section id="view-tasks" class="view hidden">
-            <div class="hero">
-                <div class="star-decor">✦</div>
-                <h1 class="season-title">全新赛季现已上线</h1>
-                <div class="tagline">🕒 5月29日00:00~7月2日23:59</div>
-            </div>
-            
-            <div class="panel">
-                <div class="panel-ribbon">
-                    <span class="ribbon-icon">🎁</span> 【回归打卡挑战】
-                </div>
-                
-                <div class="task-list" style="margin-top: 20px;">
-                    <div class="task-card" id="task-1-card">
-                        <div class="task-icon-box diamond-box" style="display:flex; justify-content:center; align-items:center; padding:0;">
-                            <img src="assets/diamond_new.png" style="width: 80%; height: 80%; object-fit: contain; margin-bottom:10px; mix-blend-mode: multiply;">
-                            <span class="val" style="position:absolute; bottom:2px;">3000</span>
-                        </div>
-                        <div class="task-mid">
-                            <div class="t-title">新赛季累计登录 <span class="highlight-red">3 天</span></div>
-                            <div class="t-progress-bar"><div class="fill" id="task1-fill" style="width: 66%;"></div></div>
-                        </div>
-                        <div class="task-right">
-                            <button id="btn-task1" class="btn-task">【未达成】</button>
-                            <div class="t-count" id="task1-count">2/3</div>
+                            <div class="task-card" id="task-2-card">
+                                <div class="task-icon-box ticket-box"
+                                    style="display:flex; justify-content:center; align-items:center; padding:0;">
+                                    <img src="assets/invite.png"
+                                        style="width: 80%; height: 80%; object-fit: contain; margin-bottom:10px; mix-blend-mode: multiply;">
+                                    <span class="val" style="position:absolute; bottom:2px;">10</span>
+                                </div>
+                                <div class="task-mid">
+                                    <div class="t-title">新赛季累计登录 <span class="highlight-red">7 天</span></div>
+                                    <div class="t-progress-bar">
+                                        <div class="fill" id="task2-fill" style="width: 0%;"></div>
+                                    </div>
+                                </div>
+                                <div class="task-right">
+                                    <button id="btn-task2" class="btn-task">【未达成】</button>
+                                    <div class="t-count" id="task2-count">0/7</div>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    
-                    <div class="task-card" id="task-2-card">
-                        <div class="task-icon-box ticket-box" style="display:flex; justify-content:center; align-items:center; padding:0;">
-                            <img src="assets/invite.png" style="width: 80%; height: 80%; object-fit: contain; margin-bottom:10px; mix-blend-mode: multiply;">
-                            <span class="val" style="position:absolute; bottom:2px;">10</span>
-                        </div>
-                        <div class="task-mid">
-                            <div class="t-title">新赛季累计登录 <span class="highlight-red">7 天</span></div>
-                            <div class="t-progress-bar"><div class="fill" id="task2-fill" style="width: 28%;"></div></div>
-                        </div>
-                        <div class="task-right">
-                            <button id="btn-task2" class="btn-task">【未达成】</button>
-                            <div class="t-count" id="task2-count">2/7</div>
-                        </div>
+
+                    <!-- Rules Section -->
+                    <div class="rules-section">
+                        <div class="rules-title"><span>✧</span> 【活动规则说明】 <span>✧</span></div>
+                        <ol>
+                            <li>【专属福利官礼包】成功回家：绑定即可激活礼包，将获得全部前期奖励哦；</li>
+                            <li>【回归私域每月礼包】在内观：视频奖励，月发行、签到有礼等礼包；</li>
+                            <li>【回归专属打卡挑战】累计登录7天，奖励将发放至游戏邮箱内。</li>
+                        </ol>
                     </div>
                 </div>
-            </div>
-
-            <!-- Rules Section -->
-            <div class="rules-section">
-                <div class="rules-title"><span>✧</span> 【活动规则说明】 <span>✧</span></div>
-                <ol>
-                    <li>【专属福利官礼包】成功回家：绑定即可激活礼包，将获得全部前期奖励哦；</li>
-                    <li>【回归私域每月礼包】在内观：视频奖励，月发行、签到有礼等礼包；</li>
-                    <li>【回归专属打卡挑战】累计登录7天，奖励将发放至游戏邮箱内。</li>
-                </ol>
             </div>
         </section>
     </div>
 
     <!-- Modals Overlay -->
     <div id="modal-overlay" class="modal-overlay hidden">
+        <!-- Rules Modal -->
+        <div id="modal-rules" class="modal hidden"
+            style="background: rgba(245,245,245,1); border-radius: 20px; padding: 0; position: relative; max-width: 450px; width: 90%; max-height: 80vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.3);">
+            <div
+                style="background: #fff; padding: 20px; text-align: center; border-bottom: 1px solid #eee; position: relative; flex-shrink: 0;">
+                <h2 style="font-size: 1.3rem; color: #333; margin: 0; font-weight: bold;">活动规则</h2>
+                <div style="width: 25px; height: 3px; background: #e74c3c; margin: 8px auto 0; border-radius: 2px;">
+                </div>
+                <button class="btn-close" id="btn-close-rules"
+                    style="position: absolute; top: 50%; right: 15px; transform: translateY(-50%); background: #f0f0f2; color: #888; border: none; border-radius: 50%; width: 28px; height: 28px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; font-weight: bold;">✕</button>
+            </div>
+            <div
+                style="padding: 20px 20px; overflow-y: auto; color: #777; font-size: 0.9rem; line-height: 1.7; text-align: justify; flex: 1;">
+                <p style="margin-bottom: 10px;">(1) 活动时间：5月29日00:00:00-6月12日23:59:59（UTC+0）。</p>
+                <p style="margin-bottom: 10px;">(2) 新赛季订阅礼：活动期间，完成订阅授权并登录游戏即可领取200钻石、20000金币。</p>
+                <p style="margin-bottom: 10px;">(3) 累计登录3日礼：5月22日00:00:00（UTC+0）前未曾登录过游戏的用户，在活动期间，累计登录游戏3天可领取钻石*1000。
+                </p>
+                <p style="margin-bottom: 10px;">(4) 累计登录7日礼：5月22日00:00:00（UTC+0）前未曾登录过游戏的用户，在活动期间，累计登录游戏7天可领取史诗英雄邀请函*10。
+                </p>
+                <p style="margin-bottom: 10px;">(5) 奖励发放方式：通过游戏内邮件领取。</p>
+                <p style="margin-bottom: 10px;">(6) 页面数据可能存在一定延迟，可选择手动刷新页面数据。
+                    请您依照活动规则及时进行活动参与及奖励领取，若非因主办方原因导致您未成功参与活动、兑换或领取奖品导致发奖失败，则视为放弃参与活动或放弃领奖。</p>
+                <p style="margin-bottom: 10px;">(7)
+                    在参与本活动过程中，玩家如果出现违规行为（包括但不限于作弊领取、恶意套取等），主办方将取消该玩家参与本活动的资格，并有权撤销违规获得的福利并保留追究其法律责任的权利。</p>
+                <p style="margin-bottom: 10px;">(8)
+                    您知悉互联网存在诸多不确定性因素，因此理解并同意，如因不可抗力、网络、通讯线路故障、计算机大规模瘫痪及活动中存在大面积作弊行为等非主办方原因致使本活动出现异常情况或难以继续开展的，主办方有权采取包括但不限于通过各种方式消除异常情况或调整、暂停、取消本活动等措施，因此造成损失的，主办方不承担任何责任。
+                </p>
+                <p style="margin-bottom: 0;">(9)
+                    在法律法规允许的范围内，主办方有权对本活动说明及其他规则进行变动或调整，相关变动或调整将公布在活动页面或主办方官方社交媒体账号上，并于公布时即时生效。如您对修改后的活动说明及其他规则有异议的，请立即停止参加活动，如继续参加本活动，则视为您同意本活动说明及其他规则的修改。
+                </p>
+            </div>
+        </div>
+
+        <!-- Success Modal (NEW) -->
+        <div id="modal-success" class="modal hidden"
+            style="background: rgba(255,255,255,1); border-radius: 20px; padding: 0; position: relative; max-width: 400px; width: 90%; display: flex; flex-direction: column; box-shadow: 0 10px 40px rgba(0,0,0,0.3); border: 2px solid #2f2c6e;">
+            <div
+                style="background: #fff; padding: 35px 20px 20px; text-align: center; position: relative; border-radius: 20px 20px 0 0;">
+                <div class="panel-ribbon"
+                    style="background: linear-gradient(90deg, #1b1947, #2f2c6e); position: absolute; top: -15px; left: 50%; transform: translateX(-50%); scale: 0.9; z-index: 10;">
+                    <span class="ribbon-icon">🔔</span> 【订阅状态】
+                </div>
+                <div class="star-decor" style="color: #f2b322; font-size: 1.5rem; margin-bottom: 10px;">✦</div>
+                <h2 style="font-size: 1.5rem; color: #111; margin: 0; font-weight: bold;">预约成功</h2>
+                <div
+                    style="margin: 12px auto; background: #f0f0f2; color: #666; font-size: 0.8rem; padding: 4px 15px; border-radius: 20px; display: inline-block;">
+                    等待赛季开启</div>
+                <button class="f-btn-close" id="btn-close-success"
+                    style="position: absolute; top: 15px; right: 15px; background: #f0f0f2; color: #888; border: none; border-radius: 50%; width: 28px; height: 28px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1rem; z-index: 11;">✕</button>
+            </div>
+            <div style="padding: 10px 25px 30px; text-align: center;">
+                <p style="color: #444; font-size: 0.95rem; line-height: 1.6; margin-bottom: 25px;">
+                    您已通过 <strong id="lbl-success-channel" style="color: #2f2c6e;">WhatsApp</strong> 订阅成功！<br>
+                    赛季开启时将通过该渠道发送提醒。
+                </p>
+                <button class="btn-primary disabled" disabled
+                    style="background: #d0d0d0; box-shadow: none; cursor: not-allowed; width: 100%; height: 50px; font-size: 1rem; border: none; color: #fff; border-radius: 30px;">奖励未解锁（敬请期待）</button>
+            </div>
+        </div>
+
+        <!-- Rewards Modal (NEW) -->
+        <div id="modal-rewards" class="modal hidden"
+            style="background: rgba(255,255,255,1); border-radius: 24px; padding: 0; position: relative; max-width: 420px; width: 92%; display: flex; flex-direction: column; box-shadow: 0 10px 50px rgba(0,0,0,0.4); border: 2px solid #dfc282;">
+            <div
+                style="background: linear-gradient(135deg, #1b1947, #2f2c6e); padding: 40px 20px 25px; text-align: center; position: relative; border-radius: 22px 22px 0 0;">
+                <div class="panel-ribbon"
+                    style="background: linear-gradient(90deg, #f2b322, #b5820f); position: absolute; top: -18px; left: 50%; transform: translateX(-50%); z-index: 10; border: 2px solid #fff;">
+                    <span class="ribbon-icon">🎁</span> 【预约奖励已解锁】
+                </div>
+                <div class="star-decor" style="color: #f2b322; font-size: 1.5rem; margin-bottom: 5px;">✦</div>
+                <h2
+                    style="font-size: 1.6rem; color: #fff; margin: 0; font-weight: bold; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">
+                    赛季已开启</h2>
+                <p style="color: #ceb57e; font-size: 0.9rem; margin-top: 8px;">欢迎回城，你的专属奖励已就绪</p>
+                <button class="f-btn-close" id="btn-close-rewards"
+                    style="position: absolute; top: 15px; right: 15px; background: rgba(255,255,255,0.1); color: #fff; border: none; border-radius: 50%; width: 28px; height: 28px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1rem; z-index: 11;">✕</button>
+            </div>
+            <div style="padding: 30px 25px 35px; text-align: center; background: #fff; border-radius: 0 0 22px 22px;">
+                <div class="reward-preview-grid" style="margin-bottom: 30px;">
+                    <div class="reward-item">
+                        <div class="r-icon invite" style="width:72px; height:72px;">
+                            <img src="assets/invite.png"
+                                style="width: 85%; height: 85%; object-fit: contain; mix-blend-mode: multiply;">
+                        </div>
+                        <span>招募邀请函*10</span>
+                    </div>
+                    <div class="reward-item">
+                        <div class="r-icon diamond" style="width:72px; height:72px;">
+                            <img src="assets/diamond_new.png"
+                                style="width: 90%; height: 90%; object-fit: contain; mix-blend-mode: multiply;">
+                        </div>
+                        <span>钻石*1000</span>
+                    </div>
+                    <div class="reward-item">
+                        <div class="r-icon coin" style="width:72px; height:72px;">
+                            <img src="assets/coin_new.png"
+                                style="width: 90%; height: 90%; object-fit: contain; mix-blend-mode: multiply;">
+                        </div>
+                        <span>金币*20000</span>
+                    </div>
+                </div>
+                <button id="btn-claim-main" class="btn-primary glow"
+                    style="width: 100%; height: 54px; font-size: 1.1rem; border: none; background: linear-gradient(135deg, #f2b322, #d98e04); color: #fff; border-radius: 30px; cursor: pointer; font-weight: bold; box-shadow: 0 4px 15px rgba(242, 179, 34, 0.4);">一键领取</button>
+            </div>
+        </div>
+
         <!-- Login Modal (Restored High Fidelity) -->
-        <div id="modal-login" class="modal farlight-modal hidden" style="background: #fff; border-radius: 36px; padding: 0; position: relative;">
-            <button class="f-btn-close" id="btn-close-login" style="position: absolute; top: 15px; right: 15px; background: #f0f0f2; color: #555; border: none; border-radius: 50%; width: 30px; height: 30px; cursor: pointer;">✕</button>
-            
+        <div id="modal-login" class="modal farlight-modal hidden"
+            style="background: #fff; border-radius: 36px; padding: 0; position: relative;">
+            <button class="f-btn-close" id="btn-close-login"
+                style="position: absolute; top: 15px; right: 15px; background: #f0f0f2; color: #555; border: none; border-radius: 50%; width: 30px; height: 30px; cursor: pointer;">✕</button>
+
             <!-- Logo Section -->
             <div class="f-logo-container" style="text-align: center; margin-top: 35px; margin-bottom: 30px;">
-                <img src="assets/Farlight.svg" alt="Farlight Games" style="height: 64px; width: auto; display: block; margin: 0 auto;">
+                <img src="assets/Farlight.svg" alt="Farlight Games"
+                    style="height: 64px; width: auto; display: block; margin: 0 auto;">
             </div>
 
             <!-- Tabs -->
-            <div class="f-tabs" style="display: flex; align-items: stretch; justify-content: center; margin-bottom: 25px; padding: 0 30px;">
-                <div class="f-tab" style="flex: 1; text-align: center; color: #666; font-size: 1.05rem; padding: 10px 0; cursor: pointer; display: flex; align-items: center; justify-content: center;">Verification Code Login</div>
+            <div class="f-tabs"
+                style="display: flex; align-items: stretch; justify-content: center; margin-bottom: 25px; padding: 0 30px;">
+                <div class="f-tab active"
+                    style="flex: 1; text-align: center; color: #111; font-size: 1.05rem; font-weight: bold; padding: 10px 0; cursor: pointer; position: relative;">
+                    验证码登录
+                    <div
+                        style="position: absolute; bottom: 0; left: 30%; right: 30%; height: 3px; background: #f2b322; border-radius: 2px;">
+                    </div>
+                </div>
                 <div style="width: 1px; background: #f0f0f0; margin: 5px 20px;"></div>
-                <div class="f-tab active" style="flex: 1; text-align: center; color: #111; font-size: 1.05rem; font-weight: bold; padding: 10px 0; cursor: pointer; position: relative;">
-                    Password Login
-                    <div style="position: absolute; bottom: 0; left: 30%; right: 30%; height: 3px; background: #f2b322; border-radius: 2px;"></div>
+                <div class="f-tab"
+                    style="flex: 1; text-align: center; color: #666; font-size: 1.05rem; padding: 10px 0; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+                    密码登录
                 </div>
             </div>
 
             <!-- Form Body -->
             <div class="f-body" style="padding: 0 30px 30px;">
                 <div class="f-input-group" style="margin-bottom: 18px;">
-                    <input type="email" id="f-input-email" placeholder="Enter your email address" class="f-input" style="width: 100%; padding: 18px 25px; background: #fdfdfd; border: 1px solid #ececef; border-radius: 50px; font-size: 1rem; color: #333; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);">
+                    <input type="email" id="f-input-email" placeholder="输入邮箱" class="f-input"
+                        style="width: 100%; padding: 18px 25px; background: #fdfdfd; border: 1px solid #ececef; border-radius: 50px; font-size: 1rem; color: #333; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);">
                 </div>
                 <div class="f-input-group" style="position: relative; margin-bottom: 25px;">
-                    <input type="password" id="f-input-password" placeholder="Enter Password" class="f-input" style="width: 100%; padding: 18px 25px; background: #fdfdfd; border: 1px solid #ececef; border-radius: 50px; font-size: 1rem; color: #333; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);">
-                    <div style="position: absolute; right: 25px; top: 50%; transform: translateY(-50%); opacity: 0.5;">
-                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <input type="text" id="f-input-password" placeholder="输入验证码" class="f-input"
+                        style="width: 100%; padding: 18px 25px; background: #fdfdfd; border: 1px solid #ececef; border-radius: 50px; font-size: 1rem; color: #333; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);">
+                    <div
+                        style="position: absolute; right: 25px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; color: #666; font-size: 0.95rem;">
+                        <div style="width: 1px; height: 16px; background: #ddd; margin-right: 15px;"></div>
+                        <span style="cursor: pointer; font-weight: 500;">获取验证码</span>
                     </div>
                 </div>
 
-                <div class="f-agreement" style="margin-bottom: 30px; display: flex; align-items: center; gap: 10px;">
-                    <input type="checkbox" id="f-agree-check" style="width: 20px; height: 20px; accent-color: #f2b322; flex-shrink: 0; cursor: pointer;">
-                    <label for="f-agree-check" style="font-size: 0.85rem; color: #666; line-height: 1.4; cursor: pointer;">
-                        I have read and agreed to the <br>
-                        <a href="#" style="color: #f2b322; text-decoration: none; font-weight: bold;">USER AGREEMENT</a> and <a href="#" style="color: #f2b322; text-decoration: none; font-weight: bold;">PRIVACY</a>
+                <div class="f-agreement" style="margin-bottom: 30px;">
+                    <label class="f-checkbox-label" for="f-agree-check" style="align-items: center;">
+                        <input type="checkbox" id="f-agree-check" class="f-checkbox">
+                        <div class="f-check-custom"></div>
+                        <span style="font-size: 0.85rem; color: #666; line-height: 1.4;">
+                            我已阅读并同意 <a href="#" style="color: #f2b322; text-decoration: none;">《用户协议》</a> 及 <a href="#"
+                                style="color: #f2b322; text-decoration: none;">《隐私条款》</a>
+                        </span>
                     </label>
                 </div>
 
                 <div style="display: flex; gap: 15px; margin-bottom: 15px;">
-                    <div style="width: 60px; height: 60px; border: 2px solid #f2b322; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 10px rgba(242, 179, 34, 0.2);">
-                        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#f2b322" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h1v1h-1zM18 14h3v3h-3zM14 18h3v3h-3zM20 18h1v1h-1z"/></svg>
+                    <div
+                        style="width: 60px; height: 60px; border: 2px solid #f2b322; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 10px rgba(242, 179, 34, 0.2);">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#f2b322" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                            <path d="M14 14h1v1h-1zM18 14h3v3h-3zM14 18h3v3h-3zM20 18h1v1h-1z" />
+                        </svg>
                     </div>
-                    <button id="btn-login-submit" class="f-btn-login disabled" style="flex: 1; height: 60px; border-radius: 50px; border: none; background: #c7c7c7; color: #fff; font-size: 1.25rem; font-weight: bold; cursor: not-allowed; transition: all 0.3s; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">Login</button>
+                    <button id="btn-login-submit" class="f-btn-login disabled"
+                        style="flex: 1; height: 60px; border-radius: 50px; border: none; background: #c7c7c7; color: #fff; font-size: 1.15rem; font-weight: bold; cursor: not-allowed; transition: all 0.3s; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">登录</button>
                 </div>
 
-                <button style="width: 100%; height: 60px; border: 2px solid #f2b322; background: #fff; border-radius: 50px; display: flex; align-items: center; justify-content: center; gap: 10px; color: #f2b322; font-size: 1.2rem; font-weight: bold; cursor: pointer; transition: all 0.2s;">
-                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg>
-                    Authorized Login
+                <button
+                    style="width: 100%; height: 60px; border: 2px solid #f2b322; background: #fff; border-radius: 50px; display: flex; align-items: center; justify-content: center; gap: 10px; color: #f2b322; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: all 0.2s;">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                        <path
+                            d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" />
+                    </svg>
+                    通过游戏客户端授权登录
                 </button>
             </div>
 
             <!-- Footer -->
             <div style="background: #fdfdfd; padding: 25px 30px; text-align: center; border-radius: 0 0 36px 36px;">
-                <p style="font-size: 0.95rem; color: #888; margin-bottom: 20px;">Log in using a different method? <a href="#" style="color: #f2b322; text-decoration: none;">View methods</a></p>
+                <p style="font-size: 0.95rem; color: #888; margin-bottom: 20px;">通过其他方式登录？ <a href="#"
+                        style="color: #f2b322; text-decoration: none;">查看方法</a></p>
                 <div style="display: flex; justify-content: center; gap: 20px;">
-                    <div style="width: 44px; height: 44px; background: #fff; border-radius: 50%; box-shadow: 0 2px 10px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; cursor: pointer;">
-                        <img src="assets/Google-logo.svg" alt="Google" style="width: 24px; height: 24px; object-fit: contain;">
+                    <div
+                        style="width: 44px; height: 44px; background: #fff; border-radius: 50%; box-shadow: 0 2px 10px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; cursor: pointer;">
+                        <img src="assets/Google-logo.svg" alt="Google"
+                            style="width: 24px; height: 24px; object-fit: contain;">
                     </div>
-                    <div style="width: 44px; height: 44px; background: #fff; border-radius: 50%; box-shadow: 0 2px 10px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; cursor: pointer;">
-                        <img src="assets/Apple-logo.svg" alt="Apple" style="width: 32px; height: 32px; object-fit: contain;">
+                    <div
+                        style="width: 44px; height: 44px; background: #fff; border-radius: 50%; box-shadow: 0 2px 10px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; cursor: pointer;">
+                        <img src="assets/Apple-logo.svg" alt="Apple"
+                            style="width: 32px; height: 32px; object-fit: contain;">
                     </div>
-                    <div style="width: 44px; height: 44px; background: #fff; border-radius: 50%; box-shadow: 0 2px 10px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; cursor: pointer;">
-                        <img src="assets/steam-logo.svg" alt="Steam" style="width: 24px; height: 24px; object-fit: contain;">
+                    <div
+                        style="width: 44px; height: 44px; background: #fff; border-radius: 50%; box-shadow: 0 2px 10px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; cursor: pointer;">
+                        <img src="assets/steam-logo.svg" alt="Steam"
+                            style="width: 24px; height: 24px; object-fit: contain;">
                     </div>
                 </div>
             </div>
@@ -275,17 +431,25 @@
 
         <!-- User Profile Modal -->
         <div id="modal-user" class="modal hidden" style="padding: 0; overflow: hidden; border-radius: 20px;">
-            <div style="background: linear-gradient(135deg, #1b1947 0%, #2f2c6e 100%); padding: 30px 20px; color: #fff; text-align: center; position: relative;">
-                <button class="btn-close" id="btn-close-user" style="color: rgba(255,255,255,0.6); top: 15px; right: 20px;">×</button>
-                <div style="width: 70px; height: 70px; background: #dfc282; border-radius: 50%; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; font-size: 2rem; border: 3px solid #f7e6c5; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">👤</div>
-                <h2 id="lbl-profile-name" style="margin: 0; font-family: var(--font-heading); font-size: 1.4rem;">测试用户</h2>
-                <p id="lbl-profile-id" style="margin: 5px 0 0; opacity: 0.7; font-size: 0.8rem; font-family: monospace;">ID: 987654321</p>
+            <div
+                style="background: linear-gradient(135deg, #1b1947 0%, #2f2c6e 100%); padding: 30px 20px; color: #fff; text-align: center; position: relative;">
+                <button class="btn-close" id="btn-close-user"
+                    style="color: rgba(255,255,255,0.6); top: 15px; right: 20px;">×</button>
+                <div
+                    style="width: 70px; height: 70px; background: #dfc282; border-radius: 50%; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; font-size: 2rem; border: 3px solid #f7e6c5; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
+                    👤</div>
+                <h2 id="lbl-profile-name" style="margin: 0; font-family: var(--font-heading); font-size: 1.4rem;">测试用户
+                </h2>
+                <p id="lbl-profile-id"
+                    style="margin: 5px 0 0; opacity: 0.7; font-size: 0.8rem; font-family: monospace;">ID: 987654321</p>
             </div>
             <div style="padding: 25px 20px;">
                 <div style="margin-bottom: 20px; text-align: left;">
-                    <label style="display: block; font-size: 0.85rem; color: #888; margin-bottom: 8px; font-weight: bold;">服务器与角色</label>
+                    <label
+                        style="display: block; font-size: 0.85rem; color: #888; margin-bottom: 8px; font-weight: bold;">服务器与角色</label>
                     <div style="display: flex; gap: 10px; align-items: center;">
-                        <select id="sel-server" style="flex: 1; padding: 12px 15px; border-radius: 10px; border: 2px solid #e0cdac; background: #fff; font-size: 0.95rem; outline: none;">
+                        <select id="sel-server"
+                            style="flex: 1; padding: 12px 15px; border-radius: 10px; border: 2px solid #e0cdac; background: #fff; font-size: 0.95rem; outline: none;">
                             <option value="S1">S1 - 圣光大厅</option>
                             <option value="S2">S2 - 翡翠湖畔</option>
                             <option value="S123" selected>S123 - 迷雾森林</option>
@@ -294,8 +458,10 @@
                     <p style="margin-top: 8px; font-size: 0.75rem; color: #999;">角色信息将用于奖励发放，请确保选择正确。</p>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 12px;">
-                    <button id="btn-profile-save" class="btn-primary" style="width: 100%; padding: 12px; font-size: 1rem; border-radius: 30px;">保存修改</button>
-                    <button id="btn-logout" style="width: 100%; padding: 12px; background: #fff; border: 2px solid #ff4d4f; color: #ff4d4f; border-radius: 30px; font-weight: bold; font-size: 1rem; cursor: pointer; transition: all 0.2s;">退出登录</button>
+                    <button id="btn-profile-save" class="btn-primary"
+                        style="width: 100%; padding: 12px; font-size: 1rem; border-radius: 30px;">保存修改</button>
+                    <button id="btn-logout"
+                        style="width: 100%; padding: 12px; background: #fff; border: 2px solid #ff4d4f; color: #ff4d4f; border-radius: 30px; font-weight: bold; font-size: 1rem; cursor: pointer; transition: all 0.2s;">退出登录</button>
                 </div>
             </div>
         </div>
@@ -303,26 +469,29 @@
         <!-- Channel Select Modal -->
         <div id="modal-channel" class="modal hidden">
             <button class="btn-close" id="btn-close-channel">×</button>
-            <h2 style="font-family: var(--font-heading); color: #2d2a6a; margin-bottom: 15px; font-size: 1.5rem;">选择通知渠道</h2>
-            <p style="font-size: 0.95rem; color: #666; margin-bottom: 25px; line-height: 1.4;">选择您接收赛季开启通知的渠道，<br>即可完成预约并锁定奖励。</p>
+            <h2 style="font-family: var(--font-heading); color: #2d2a6a; margin-bottom: 15px; font-size: 1.5rem;">选择通知渠道
+            </h2>
+            <p style="font-size: 0.95rem; color: #666; margin-bottom: 25px; line-height: 1.4;">
+                选择您接收赛季开启通知的渠道，<br>即可完成预约并锁定奖励。</p>
             <div class="channel-options" style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 25px;">
-                <button class="btn-channel" data-channel="WhatsApp" style="display: flex; align-items: center; justify-content: flex-start; padding: 12px 20px; background: #fff; border: 2px solid #e0cdac; border-radius: 12px; color: #3a3854; font-weight: bold; font-size: 1.1rem; cursor: pointer; transition: all 0.2s;">
-                    <img src="assets/whatsapp-logo.svg" alt="WhatsApp Icon" style="width: 24px; height: 24px; margin-right: 15px; flex-shrink: 0;">
+                <button class="btn-channel" data-channel="WhatsApp">
+                    <img src="assets/whatsapp-logo.svg" alt="WhatsApp Icon">
                     WhatsApp
                 </button>
-                <button class="btn-channel" data-channel="Messenger" style="display: flex; align-items: center; justify-content: flex-start; padding: 12px 20px; background: #fff; border: 2px solid #e0cdac; border-radius: 12px; color: #3a3854; font-weight: bold; font-size: 1.1rem; cursor: pointer; transition: all 0.2s;">
-                    <img src="assets/Facebook_Messenger_logo.svg" alt="Messenger Icon" style="width: 24px; height: 24px; margin-right: 15px; flex-shrink: 0;">
+                <button class="btn-channel" data-channel="Messenger">
+                    <img src="assets/Facebook_Messenger_logo.svg" alt="Messenger Icon">
                     Messenger
                 </button>
-                <button class="btn-channel" data-channel="LINE" style="display: flex; align-items: center; justify-content: flex-start; padding: 12px 20px; background: #fff; border: 2px solid #e0cdac; border-radius: 12px; color: #3a3854; font-weight: bold; font-size: 1.1rem; cursor: pointer; transition: all 0.2s;">
-                    <img src="assets/LINE_logo.svg" alt="LINE Icon" style="width: 24px; height: 24px; margin-right: 15px; flex-shrink: 0;">
+                <button class="btn-channel" data-channel="LINE">
+                    <img src="assets/LINE_logo.svg" alt="LINE Icon">
                     LINE
                 </button>
             </div>
-            <button id="btn-confirm-channel" class="btn-primary" style="width: 100%; border-radius: 50px;" disabled>确认并订阅</button>
+            <button id="btn-confirm-channel" class="btn-primary" style="width: 100%; border-radius: 50px;"
+                disabled>确认并订阅</button>
         </div>
     </div>
-    
+
     <!-- Toast Notification (Simulated push msg) -->
     <div id="toast-notification" class="toast hidden">
         <div class="toast-content">
@@ -349,8 +518,11 @@
                     <option value="LINE">LINE</option>
                 </select>
             </div>
-            <div class="gm-row"><label><input type="checkbox" id="gm-isSeasonStarted"> 赛季已开启 (isSeasonStarted)</label></div>
-            <div class="gm-row"><label><input type="checkbox" id="gm-mainRewardClaimed"> 主奖励已领取 (mainRewardClaimed)</label></div>
+            <div class="gm-row"><label><input type="checkbox" id="gm-isSeasonStarted"> 赛季已开启 (isSeasonStarted)</label>
+            </div>
+            <div class="gm-row"><label><input type="checkbox" id="gm-mainRewardClaimed"> 主奖励已领取
+                    (mainRewardClaimed)</label></div>
+            <div class="gm-row"><label><input type="checkbox" id="gm-isReturnee"> 流失用户 (isReturnee)</label></div>
             <div class="gm-row" style="flex-direction:column; align-items:flex-start;">
                 <label>累计登录天数 (0-7): <span id="lbl-gm-login-days">2</span></label>
                 <input type="range" id="gm-loginDays" min="0" max="7" value="2" style="width:100%; margin-top:5px;">
@@ -361,4 +533,5 @@
 
     <script src="app.js"></script>
 </body>
+
 </html>
