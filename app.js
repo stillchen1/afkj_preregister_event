@@ -34,7 +34,7 @@ const App = {
         overlay: document.getElementById('modal-overlay'),
         login: document.getElementById('modal-login'),
         channel: document.getElementById('modal-channel'),
-        profile: document.getElementById('modal-user'),
+        character: document.getElementById('modal-character'),
         rules: document.getElementById('modal-rules'),
         success: document.getElementById('modal-success'),
         rewards: document.getElementById('modal-rewards')
@@ -48,9 +48,10 @@ const App = {
         closeChannel: document.getElementById('btn-close-channel'),
         channelBtns: document.querySelectorAll('.btn-channel'),
         confirmChannel: document.getElementById('btn-confirm-channel'),
-        closeUser: document.getElementById('btn-close-user'),
-        logout: document.getElementById('btn-logout'),
-        selServer: document.getElementById('sel-server'),
+        closeCharacter: document.getElementById('btn-close-character'),
+        btnCharCancel: document.getElementById('btn-char-cancel'),
+        btnCharConfirm: document.getElementById('btn-char-confirm'),
+        logout: document.getElementById('menu-logout'),
         claimMain: document.getElementById('btn-claim-main'),
         toastLink: document.getElementById('btn-toast-link'),
         task1: document.getElementById('btn-task1'),
@@ -61,7 +62,12 @@ const App = {
         closeRewards: document.getElementById('btn-close-rewards')
     },
     ui: {
-        userStatus: document.getElementById('user-status'),
+        userSelector: document.getElementById('user-status-dropdown'),
+        userDropdown: document.getElementById('user-dropdown'),
+        btnUserToggle: document.getElementById('btn-user-toggle'),
+        menuChangeChar: document.getElementById('menu-change-char'),
+        charCards: document.querySelectorAll('.char-card'),
+        lblProfileName: document.getElementById('dd-profile-name'),
         lblChannelName: document.getElementById('lbl-channel-name'),
         lblSuccessChannel: document.getElementById('lbl-success-channel'),
         lblPreregNote: document.getElementById('lbl-prereg-note'),
@@ -92,11 +98,18 @@ function updateState(newState) {
 function render() {
     // 1. User Status Header
     if (state.isLoggedIn) {
-        App.ui.userStatus.classList.remove('hidden');
+        if (App.ui.userSelector) App.ui.userSelector.classList.remove('hidden');
         if (App.buttons.btnHeaderLogin) App.buttons.btnHeaderLogin.style.display = 'none';
+        
+        // Update Name
+        if (App.ui.lblProfileName) {
+            App.ui.lblProfileName.textContent = state.character || 'Test User';
+        }
     } else {
-        App.ui.userStatus.classList.add('hidden');
-        if (App.buttons.btnHeaderLogin) App.buttons.btnHeaderLogin.style.display = 'block';
+        if (App.ui.userSelector) App.ui.userSelector.classList.add('hidden');
+        if (App.buttons.btnHeaderLogin) App.buttons.btnHeaderLogin.style.display = 'flex';
+        // Hide dropdown if open
+        if (App.ui.userDropdown) App.ui.userDropdown.classList.remove('show');
     }
 
     // 2. Determine which View to show
@@ -418,16 +431,30 @@ App.buttons.confirmChannel.addEventListener('click', () => {
     }, 500);
 });
 
-// User Status Click -> Open Profile Modal
-App.ui.userStatus.addEventListener('click', () => {
-    openModal('profile');
+// User Dropdown Logic
+if (App.ui.btnUserToggle && App.ui.userDropdown) {
+    App.ui.btnUserToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        App.ui.userDropdown.classList.toggle('show');
+    });
+    // Close dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+        if (!App.ui.btnUserToggle.contains(e.target) && !App.ui.userDropdown.contains(e.target)) {
+            App.ui.userDropdown.classList.remove('show');
+        }
+    });
+}
+
+// Menu Action: Change Character
+App.ui.menuChangeChar?.addEventListener('click', () => {
+    App.ui.userDropdown.classList.remove('show');
+    openModal('character');
 });
 
-// Profile Modal Actions
-App.buttons.closeUser.addEventListener('click', () => closeModal());
-
-App.buttons.logout.addEventListener('click', () => {
-    // Reset login state but keep some non-auth state if desired
+// Menu Action: Logout
+App.buttons.logout?.addEventListener('click', () => {
+    App.ui.userDropdown.classList.remove('show');
+    // Reset login state
     updateState({ 
         isLoggedIn: false, 
         channel: 'null',
@@ -436,15 +463,48 @@ App.buttons.logout.addEventListener('click', () => {
         task1Claimed: false,
         task2Claimed: false
     });
-    closeModal();
 });
 
-// Server change updates state
-App.buttons.selServer?.addEventListener('change', (e) => {
-    updateState({ server: e.target.value });
-});
+// Character Modal Actions
+App.buttons.closeCharacter?.addEventListener('click', () => closeModal());
+App.buttons.btnCharCancel?.addEventListener('click', () => closeModal());
 
-document.getElementById('btn-profile-save')?.addEventListener('click', () => {
+// Character Modal Selection Logic
+if (App.ui.charCards && App.ui.charCards.length > 0) {
+    App.ui.charCards.forEach(card => {
+        card.addEventListener('click', function() {
+            // Remove selected state from all
+            App.ui.charCards.forEach(c => {
+                c.classList.remove('selected');
+                c.style.borderColor = 'transparent';
+                c.style.background = '#f5f5f5';
+                const check = c.querySelector('.char-check');
+                if (check) check.remove();
+            });
+            
+            // Add selected state to clicked
+            this.classList.add('selected');
+            this.style.borderColor = '#e1251b';
+            this.style.background = '#fff';
+            
+            // Add checkmark badge
+            const checkBadge = document.createElement('div');
+            checkBadge.className = 'char-check';
+            checkBadge.style.cssText = 'position: absolute; bottom: 0; right: 0; background: #e1251b; color: #fff; padding: 4px 6px 2px 8px; border-radius: 12px 0 0 0;';
+            checkBadge.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+            this.appendChild(checkBadge);
+        });
+    });
+}
+
+App.buttons.btnCharConfirm?.addEventListener('click', () => {
+    const selected = document.querySelector('.char-card.selected');
+    if (selected) {
+        const charName = selected.querySelector('.char-info span:first-child').textContent;
+        // Optionally update server if mapped
+        const charServer = selected.querySelector('.char-info span:last-child').textContent.replace('区服: ', '');
+        updateState({ character: charName, server: charServer });
+    }
     closeModal();
 });
 
@@ -547,7 +607,7 @@ const Carousel = {
     nextBtn: document.getElementById('carousel-next'),
     prevBtn: document.getElementById('carousel-prev'),
     currentIndex: 0,
-    totalSlides: 2,
+    totalSlides: 3,
     autoPlayInterval: null,
     intervalTime: 5000,
 
@@ -566,6 +626,7 @@ const Carousel = {
             this.startAutoPlay();
         });
         
+        this.dots = document.querySelectorAll('.dot'); // Re-query dots after dynamic update
         this.dots.forEach((dot, index) => {
             dot.addEventListener('click', () => {
                 this.stopAutoPlay();
@@ -585,7 +646,7 @@ const Carousel = {
 
     goToSlide(index) {
         this.currentIndex = index;
-        const offset = -index * 50; 
+        const offset = -index * (100 / this.totalSlides); 
         if (this.track) {
             this.track.style.transform = `translateX(${offset}%)`;
         }

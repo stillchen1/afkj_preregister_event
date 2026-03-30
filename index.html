@@ -60,8 +60,35 @@
                 </div>
 
                 <!-- Account / Login -->
-                <button id="btn-header-login" class="header-btn">Login</button>
-                <div class="user-status hidden header-btn" id="user-status">测试用户</div>
+                <!-- Account / Login -->
+                <button id="btn-header-login" class="btn-login-pill">登录</button>
+                <div class="user-selector hidden" id="user-status-dropdown">
+                    <button class="user-btn" id="btn-user-toggle">
+                        <div class="user-avatar-wrap">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                            <span class="user-check">✓</span>
+                        </div>
+                    </button>
+                    <div class="user-dropdown" id="user-dropdown">
+                        <div class="user-dd-header">
+                            <div class="u-icon"><svg viewBox="0 0 24 24" fill="#e4c679"><path d="M12 2L2 22h20L12 2Zm0 6l4 10H8l4-10Z"/></svg></div>
+                            <div class="u-info">
+                                <div class="u-name" id="dd-profile-name">Test User</div>
+                                <div class="u-id">Farlight ID: 11395277</div>
+                            </div>
+                        </div>
+                        <ul class="user-dd-menu">
+                            <li id="menu-change-char">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                更换服务器角色
+                            </li>
+                            <li id="menu-logout">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                                退出登录
+                            </li>
+                        </ul>
+                    </div>
+                </div>
             </div>
         </header>
 
@@ -87,9 +114,9 @@
                     <div class="carousel-container"
                         style="position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden;">
                         <div class="carousel-track"
-                            style="display: flex; transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); width: 200%; height: 100%;">
+                            style="display: flex; transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); width: 300%; height: 100%;">
                             <!-- Slide 1: Previous Calendar -->
-                            <div class="carousel-slide" style="width: 50%; flex-shrink: 0; position: relative;">
+                            <div class="carousel-slide" style="width: 33.333%; flex-shrink: 0; position: relative;">
                                 <a href="assets/preview_calendar.jpg" target="_blank"
                                     style="display: block; width: 100%; height: 100%;">
                                     <img src="assets/preview_calendar.jpg" alt="1.6.3版本概览"
@@ -97,10 +124,18 @@
                                 </a>
                             </div>
                             <!-- Slide 2: Frieren Collab -->
-                            <div class="carousel-slide" style="width: 50%; flex-shrink: 0; position: relative;">
+                            <div class="carousel-slide" style="width: 33.333%; flex-shrink: 0; position: relative;">
                                 <a href="https://www.youtube.com/watch?v=Wmpshmcxtws" target="_blank"
                                     style="display: block; width: 100%; height: 100%;">
                                     <img src="assets/frieren_collab.jpg" alt="葬送的芙莉莲联动"
+                                        style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                                </a>
+                            </div>
+                            <!-- Slide 3: Patch Preview -->
+                            <div class="carousel-slide" style="width: 33.333%; flex-shrink: 0; position: relative;">
+                                <a href="https://youtu.be/ViFOLr-6oEk" target="_blank"
+                                    style="display: block; width: 100%; height: 100%;">
+                                    <img src="assets/patch_preview.jpg" alt="Patch 1.6.3内容预览"
                                         style="width: 100%; height: 100%; object-fit: cover; display: block;">
                                 </a>
                             </div>
@@ -118,6 +153,8 @@
                             <span class="dot active" data-index="0"
                                 style="width: 8px; height: 8px; border-radius: 50%; background: white; cursor: pointer; transition: all 0.3s; box-shadow: 0 0 5px rgba(0,0,0,0.5);"></span>
                             <span class="dot" data-index="1"
+                                style="width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.4); cursor: pointer; transition: all 0.3s; box-shadow: 0 0 5px rgba(0,0,0,0.5);"></span>
+                            <span class="dot" data-index="2"
                                 style="width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.4); cursor: pointer; transition: all 0.3s; box-shadow: 0 0 5px rgba(0,0,0,0.5);"></span>
                         </div>
                     </div>
@@ -150,7 +187,7 @@
                         </div>
                     </div>
                     <p id="lbl-prereg-note"
-                        style="margin-top: 15px; font-size: 0.8rem; color: #6a6a8c; line-height: 1.5; padding: 0 10px; font-weight: 500;">
+                        style="margin-top: 8px; font-size: 0.8rem; color: #6a6a8c; line-height: 1.5; padding: 0 10px; font-weight: 500;">
                         通过 WhatsApp、Messenger 或 LINE 完成预约，赛季开启后即可领取预约奖励，并解锁专属赛季任务提醒。
                     </p>
                 </div>
@@ -429,40 +466,47 @@
             </div>
         </div>
 
-        <!-- User Profile Modal -->
-        <div id="modal-user" class="modal hidden" style="padding: 0; overflow: hidden; border-radius: 20px;">
-            <div
-                style="background: linear-gradient(135deg, #1b1947 0%, #2f2c6e 100%); padding: 30px 20px; color: #fff; text-align: center; position: relative;">
-                <button class="btn-close" id="btn-close-user"
-                    style="color: rgba(255,255,255,0.6); top: 15px; right: 20px;">×</button>
-                <div
-                    style="width: 70px; height: 70px; background: #dfc282; border-radius: 50%; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; font-size: 2rem; border: 3px solid #f7e6c5; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
-                    👤</div>
-                <h2 id="lbl-profile-name" style="margin: 0; font-family: var(--font-heading); font-size: 1.4rem;">测试用户
-                </h2>
-                <p id="lbl-profile-id"
-                    style="margin: 5px 0 0; opacity: 0.7; font-size: 0.8rem; font-family: monospace;">ID: 987654321</p>
+        <!-- Character Select Modal -->
+        <div id="modal-character" class="modal farlight-modal hidden" style="padding: 0; display: flex; flex-direction: column; max-height: 80vh; background: #fff; border-radius: 20px;">
+            <div style="padding: 20px; text-align: center; border-bottom: 1px solid #f0f0f0; position: relative;">
+                <h2 style="margin: 0; font-size: 1.2rem; color: #333;">角色选择</h2>
+                <button class="f-btn-close" id="btn-close-character" style="position: absolute; top: 18px; right: 18px; background: #f0f0f0; color: #666; width: 28px; height: 28px; border-radius: 50%; border: none; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center;">✕</button>
             </div>
-            <div style="padding: 25px 20px;">
-                <div style="margin-bottom: 20px; text-align: left;">
-                    <label
-                        style="display: block; font-size: 0.85rem; color: #888; margin-bottom: 8px; font-weight: bold;">服务器与角色</label>
-                    <div style="display: flex; gap: 10px; align-items: center;">
-                        <select id="sel-server"
-                            style="flex: 1; padding: 12px 15px; border-radius: 10px; border: 2px solid #e0cdac; background: #fff; font-size: 0.95rem; outline: none;">
-                            <option value="S1">S1 - 圣光大厅</option>
-                            <option value="S2">S2 - 翡翠湖畔</option>
-                            <option value="S123" selected>S123 - 迷雾森林</option>
-                        </select>
+            
+            <div class="char-list" style="flex: 1; overflow-y: auto; padding: 15px 20px; display: flex; flex-direction: column; gap: 12px; background: #fdfdfd;">
+                <!-- Mock Character Cards -->
+                <div class="char-card selected" style="position: relative; border: 2px solid #e1251b; border-radius: 12px; padding: 12px; display: flex; align-items: center; gap: 15px; background: #fff; cursor: pointer; overflow: hidden; box-shadow: 0 4px 10px rgba(225, 37, 27, 0.1);">
+                    <div class="char-avatar" style="width: 48px; height: 48px; background: #f5f5f5; border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden;"><svg viewBox="0 0 24 24" fill="#333" width="32" height="32"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg></div>
+                    <div class="char-info" style="display: flex; flex-direction: column;">
+                        <span style="font-weight: bold; font-size: 1rem; color: #333;">塔兰河的涟漪</span>
+                        <span style="font-size: 0.8rem; color: #999;">ID: 24689600</span>
+                        <span style="font-size: 0.8rem; color: #999;">区服: S439</span>
                     </div>
-                    <p style="margin-top: 8px; font-size: 0.75rem; color: #999;">角色信息将用于奖励发放，请确保选择正确。</p>
+                    <div class="char-check" style="position: absolute; bottom: 0; right: 0; background: #e1251b; color: #fff; padding: 4px 6px 2px 8px; border-radius: 12px 0 0 0;"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
                 </div>
-                <div style="display: flex; flex-direction: column; gap: 12px;">
-                    <button id="btn-profile-save" class="btn-primary"
-                        style="width: 100%; padding: 12px; font-size: 1rem; border-radius: 30px;">保存修改</button>
-                    <button id="btn-logout"
-                        style="width: 100%; padding: 12px; background: #fff; border: 2px solid #ff4d4f; color: #ff4d4f; border-radius: 30px; font-weight: bold; font-size: 1rem; cursor: pointer; transition: all 0.2s;">退出登录</button>
+                
+                <div class="char-card" style="position: relative; border: 2px solid transparent; border-radius: 12px; padding: 12px; display: flex; align-items: center; gap: 15px; background: #f5f5f5; cursor: pointer;">
+                    <div class="char-avatar" style="width: 48px; height: 48px; background: #e0e0e0; border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden;"><svg viewBox="0 0 24 24" fill="#666" width="32" height="32"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg></div>
+                    <div class="char-info" style="display: flex; flex-direction: column;">
+                        <span style="font-weight: bold; font-size: 1rem; color: #333;">针叶林的哀叹</span>
+                        <span style="font-size: 0.8rem; color: #999;">ID: 10040700</span>
+                        <span style="font-size: 0.8rem; color: #999;">区服: S2</span>
+                    </div>
                 </div>
+                
+                <div class="char-card" style="position: relative; border: 2px solid transparent; border-radius: 12px; padding: 12px; display: flex; align-items: center; gap: 15px; background: #f5f5f5; cursor: pointer;">
+                    <div class="char-avatar" style="width: 48px; height: 48px; background: #e0e0e0; border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden;"><svg viewBox="0 0 24 24" fill="#666" width="32" height="32"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg></div>
+                    <div class="char-info" style="display: flex; flex-direction: column;">
+                        <span style="font-weight: bold; font-size: 1rem; color: #333;">遗迹群山的颂歌</span>
+                        <span style="font-size: 0.8rem; color: #999;">ID: 27027807</span>
+                        <span style="font-size: 0.8rem; color: #999;">区服: H4</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="padding: 20px; display: flex; gap: 15px; border-top: 1px solid #f0f0f0; background: #fff; border-radius: 0 0 20px 20px;">
+                <button id="btn-char-cancel" style="flex: 1; padding: 14px; background: #f5f5f5; color: #666; border: none; border-radius: 30px; font-weight: bold; font-size: 1.1rem; cursor: pointer;">取消</button>
+                <button id="btn-char-confirm" style="flex: 1; padding: 14px; background: #ff3b45; color: #fff; border: none; border-radius: 30px; font-weight: bold; font-size: 1.1rem; cursor: pointer; box-shadow: 0 4px 12px rgba(255, 59, 69, 0.3);">确认</button>
             </div>
         </div>
 
